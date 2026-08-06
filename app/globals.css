@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #ffffff;
+    color: #0f172a;
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Card shadows */
+.nfc-main-card-shadow {
+  box-shadow: 0 8px 40px 0 rgba(14, 56, 122, 0.10);
+}
+
+.info-card-shadow {
+  box-shadow: 0 2px 12px 0 rgba(14, 56, 122, 0.06);
+}
+
+/* Hide scrollbar */
+::-webkit-scrollbar {
+  display: none;
+  width: 0;
+}
