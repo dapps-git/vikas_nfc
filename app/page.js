@@ -3,31 +3,28 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { 
-  Phone, 
-  Mail, 
-  MapPin, 
-  Globe,
-  Share2,
-  Check,
-  Copy,
-  ExternalLink
+  Check, 
+  Copy, 
+  ExternalLink,
+  X
 } from 'lucide-react';
 import QRCodeModal from '@/components/QRCodeModal';
 
 export default function NFCCard() {
   const [isQRModalOpen, setIsQRModalOpen] = useState(false);
+  const [isBioModalOpen, setIsBioModalOpen] = useState(false);
+  const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
   const [copiedField, setCopiedField] = useState(null);
 
-  const phone = "+919388312200";
-  const formattedPhone = "+91 9388312200";
-  const email = "md@vikasmoney.com";
-  const website = "https://www.vikasmoney.com/";
-  const displayWebsite = "www.vikasmoney.com";
-  const facebook = "https://www.facebook.com/vikasmoneylimited";
-  const instagram = "https://www.instagram.com/vikasmoneylimited?igsh=MXN0M3A0cnlrOXBzdQ==";
-  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Vikas Money Limited, Cherpulassery, Kerala")}`;
+  const phone = "+919349991818";
+  const formattedPhone = "+91 93499 91818";
+  const email = "anilmalabar@gmail.com";
+  const heritageMapUrl = "https://share.google/oKcuEzf1Es9DCmA35";
+  const kovilakamMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Malabar Kovilakam, Kottakkal Puthoor, Kerala, India")}`;
+  const whatsappUrl = "https://wa.me/919349991818?text=Hello%20Mr.%20KM%20Anil%20Kumar%2C%20I%20connected%20with%20you%20via%20your%20Digital%20Card.";
 
-  const handleCopy = (text, fieldName) => {
+  const handleCopy = (text, fieldName, e) => {
+    if (e) e.stopPropagation();
     navigator.clipboard.writeText(text);
     setCopiedField(fieldName);
     setTimeout(() => setCopiedField(null), 2000);
@@ -36,71 +33,82 @@ export default function NFCCard() {
   return (
     <main
       style={{ fontFamily: "'Montserrat', sans-serif" }}
-      className="h-[100dvh] w-full flex items-center justify-center bg-white overflow-hidden select-none"
+      className="h-[100dvh] w-full flex items-center justify-center bg-[#eae4db] p-0 sm:p-2 select-none overflow-hidden"
     >
-      {/* OUTER CARD — sharp corners, white bg, subtle border */}
+      {/* OUTER CARD — Optimized proportions so entire footer is visible on mobile */}
       <div
-        className="relative w-full max-w-[400px] h-full max-h-[840px] bg-white border border-slate-200 overflow-hidden flex flex-col"
-        style={{ borderRadius: 0, boxShadow: '0 4px 25px 0 rgba(14,56,122,0.06)' }}
+        className="relative w-full max-w-[440px] h-[100dvh] sm:h-auto sm:max-h-[900px] bg-[#faf8f5] border-0 sm:border border-[#e6dccb] overflow-hidden flex flex-col justify-between shadow-2xl"
+        style={{
+          borderRadius: 0,
+          boxShadow: '0 15px 45px -10px rgba(44, 30, 15, 0.25)'
+        }}
       >
-
-        {/* === TOP-LEFT SMALL CORNER ACCENT (25% smaller) === */}
+        {/* ===================== BOTANICAL PALM FRONDS (TOP RIGHT) ===================== */}
         <svg
-          className="absolute top-0 left-0 pointer-events-none z-0"
-          width="56" height="56"
-          viewBox="0 0 80 80"
+          className="absolute top-0 right-0 pointer-events-none z-0 w-32 h-32 opacity-20"
+          viewBox="0 0 200 200"
           fill="none"
         >
-          <polygon points="0,0 80,0 0,80" fill="#042856" />
-          <line x1="0" y1="80" x2="80" y2="0" stroke="#6cae27" strokeWidth="2.5" strokeLinecap="round" />
+          <g stroke="#9a8c6d" strokeWidth="1.2" strokeLinecap="round">
+            <path d="M220,-20 Q120,40 30,120" strokeWidth="2.5" />
+            <path d="M190,0 Q140,0 120,10" />
+            <path d="M170,10 Q110,15 90,30" />
+            <path d="M150,25 Q90,35 70,55" />
+            <path d="M130,40 Q70,55 50,80" />
+            <path d="M110,55 Q55,75 35,110" />
+            <path d="M90,75 Q40,100 20,135" />
+            <path d="M70,95 Q25,120 10,160" />
+          </g>
         </svg>
 
-        {/* === RIGHT MID CHEVRON ACCENT (25% smaller) === */}
+        {/* ===================== BOTANICAL PALM FRONDS (BOTTOM LEFT) ===================== */}
         <svg
-          className="absolute right-0 pointer-events-none z-0"
-          style={{ top: '38%' }}
-          width="36" height="68"
-          viewBox="0 0 52 100"
+          className="absolute bottom-20 left-0 pointer-events-none z-0 w-24 h-32 opacity-20"
+          viewBox="0 0 160 220"
           fill="none"
         >
-          <polygon points="52,0 0,50 52,100" fill="#042856" />
-          <polyline points="52,0 2,50" stroke="#6cae27" strokeWidth="3" fill="none" />
+          <g stroke="#9a8c6d" strokeWidth="1.2" strokeLinecap="round">
+            <path d="M-20,240 Q40,150 110,60" strokeWidth="2.5" />
+            <path d="M0,210 Q40,180 70,150" />
+            <path d="M15,180 Q60,150 90,120" />
+            <path d="M30,150 Q80,120 110,85" />
+            <path d="M50,120 Q95,85 125,50" />
+            <path d="M70,90 Q110,55 135,20" />
+          </g>
         </svg>
 
-        {/* ===================== LOGO SECTION ===================== */}
-        <div className="relative z-10 flex flex-col items-center pt-7 pb-1 px-4">
-          {/* Transparent Logo */}
-          <div className="relative w-56 h-20">
+        {/* ===================== TOP HEADER / LOGO ===================== */}
+        <div className="relative z-10 flex flex-col items-center justify-center pt-2 sm:pt-3 pb-0 px-4 flex-shrink-0">
+          <div className="relative w-44 h-13 sm:h-16">
             <Image
               src="/images/logo.png"
-              alt="Vikas Money Logo"
+              alt="Malabar Heritage Resorts and Spa"
               fill
               className="object-contain"
               priority
             />
           </div>
-          <p
-            className="text-slate-500 mt-1"
-            style={{ fontWeight: 400, fontSize: '9px', letterSpacing: '0.22em' }}
-          >
-            INNOVATE • INSPIRE • GROW
-          </p>
         </div>
 
-        {/* ===================== PROFILE SECTION ===================== */}
-        <div className="relative z-10 flex flex-col items-center text-center px-4 pb-1 pt-1">
-          {/* Avatar Photo — Larger size, NO BORDER, NO CIRCLE BG */}
-          <div className="mb-2">
+        {/* ===================== PROFILE PHOTO & TITLES ===================== */}
+        <div className="relative z-10 flex flex-col items-center text-center px-4 pt-1 pb-0 flex-shrink-0">
+          {/* Avatar — Click to Show Full Image */}
+          <div 
+            onClick={() => setIsPhotoModalOpen(true)}
+            className="relative mb-1 cursor-pointer group"
+            title="Click to view full photo"
+          >
             <div
-              className="relative overflow-hidden rounded-full shadow-sm"
+              className="relative overflow-hidden rounded-full shadow-md transition-transform group-hover:scale-105"
               style={{
-                width: 130,
-                height: 130,
+                width: 108,
+                height: 108,
+                boxShadow: '0 4px 14px rgba(0, 0, 0, 0.12)'
               }}
             >
               <Image
                 src="/images/photo.webp"
-                alt="Pradeep Menon A"
+                alt="KM Anil Kumar"
                 fill
                 className="object-cover object-top"
                 priority
@@ -108,235 +116,339 @@ export default function NFCCard() {
             </div>
           </div>
 
-          {/* Name — Reduced Font Size */}
-          <h1 style={{ fontWeight: 600, fontSize: '16px', lineHeight: 1.2, letterSpacing: '0.04em' }}>
-            <span style={{ color: '#042856' }}>PRADEEP </span>
-            <span style={{ color: '#6cae27' }}>MENON A</span>
+          {/* Name */}
+          <h1
+            onClick={() => setIsBioModalOpen(true)}
+            className="text-[18.5px] sm:text-[20px] font-bold tracking-normal text-[#0e3124] leading-tight cursor-pointer hover:text-[#8c6023] transition-colors"
+            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+          >
+            KM ANIL KUMAR
           </h1>
 
-          {/* Designation */}
-          <p
-            className="text-slate-600 mt-0.5"
-            style={{ fontWeight: 400, fontSize: '10px', letterSpacing: '0.2em' }}
-          >
-            MANAGING DIRECTOR
+          {/* Designation & Roles */}
+          <p className="text-[#3a443e] text-[10px] sm:text-[10.5px] font-medium mt-0.5 leading-snug">
+            Managing Director — Malabar Heritage Resorts & Spa
+          </p>
+          <p className="text-[#4a554f] text-[9.5px] sm:text-[10px] font-normal leading-snug">
+            Former Government Official | Social & Sports Administrator
           </p>
 
-          {/* Thin underline accent */}
-          <div
-            className="mt-1.5"
-            style={{
-              height: 1.5,
-              width: 44,
-              background: 'linear-gradient(to right, #042856, #6cae27)',
-              borderRadius: 0,
-            }}
-          />
+          {/* Know More */}
+          <button
+            onClick={() => setIsBioModalOpen(true)}
+            className="mt-0.5 text-[10px] font-semibold text-[#8c6023] hover:text-[#5a3c14] tracking-wide cursor-pointer transition-colors"
+          >
+            Know More
+          </button>
+
+          {/* Golden Divider Accent */}
+          <div className="flex items-center justify-center my-1">
+            <div className="w-10 h-[1px] bg-[#d5a847]/40" />
+            <div className="w-5 h-[2px] bg-[#c89838] rounded-full mx-1.5" />
+            <div className="w-10 h-[1px] bg-[#d5a847]/40" />
+          </div>
         </div>
 
-        {/* ===================== CONTACT INFO BOX (SHARP CORNERS) ===================== */}
-        <div
-          className="relative z-10 mx-4 mt-2.5 border border-slate-200 bg-white"
-          style={{ borderRadius: 0, boxShadow: '0 2px 10px 0 rgba(14,56,122,0.04)' }}
-        >
-          {/* Phone Row — Pure Green Icon, NO Circle BG, NO WhatsApp messaging button */}
-          <div className="flex items-center justify-between px-3 py-2.5">
+        {/* ===================== CONTACT INFO CARDS ===================== */}
+        <div className="relative z-10 px-3.5 sm:px-5 space-y-1.5 flex-1 flex flex-col justify-center min-h-0 my-0.5">
+          {/* 1. Phone Card */}
+          <div
+            onClick={() => window.location.href = `tel:${phone}`}
+            className="flex items-center justify-between px-3 py-1.5 sm:py-2 bg-white border border-[#e8dec8] shadow-[0_1px_4px_rgba(0,0,0,0.03)] hover:border-[#c89838] transition-all cursor-pointer group"
+          >
             <div className="flex items-center gap-3 min-w-0">
-              <Phone className="w-4 h-4 text-[#6cae27] flex-shrink-0" />
-              <a
-                href={`tel:${phone}`}
-                className="truncate text-slate-700 hover:text-[#042856] transition-colors"
-                style={{ fontWeight: 400, fontSize: '12.5px' }}
-              >
+              <div className="w-6 h-6 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                <svg className="w-4.5 h-4.5 fill-[#222a25]" viewBox="0 0 24 24">
+                  <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 3.99c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.61c0-.55-.45-1-1-1z"/>
+                </svg>
+              </div>
+              <span className="text-[12px] sm:text-[12.5px] font-medium text-[#222a25] tracking-wide truncate">
                 {formattedPhone}
-              </a>
+              </span>
             </div>
             <button
-              onClick={() => handleCopy(phone, 'phone')}
-              className="flex-shrink-0 text-slate-400 hover:text-slate-700 transition-colors p-1"
-              title="Copy Number"
+              onClick={(e) => handleCopy(phone, 'phone', e)}
+              className="p-1 text-[#8c6023] hover:text-[#5a3c14] hover:bg-[#f8f3ea] rounded transition-colors flex-shrink-0"
+              title="Copy Phone Number"
             >
-              {copiedField === 'phone' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+              {copiedField === 'phone' ? (
+                <Check className="w-3.5 h-3.5 text-emerald-600" />
+              ) : (
+                <Copy className="w-3.5 h-3.5" />
+              )}
             </button>
           </div>
 
-          <div style={{ height: 1, background: '#f1f5f9' }} />
-
-          {/* Email Row — Pure Green Icon, NO Circle BG */}
-          <div className="flex items-center justify-between px-3 py-2.5">
+          {/* 2. WhatsApp Card */}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between px-3 py-1.5 sm:py-2 bg-white border border-[#e8dec8] shadow-[0_1px_4px_rgba(0,0,0,0.03)] hover:border-[#25D366] transition-all cursor-pointer group"
+          >
             <div className="flex items-center gap-3 min-w-0">
-              <Mail className="w-4 h-4 text-[#6cae27] flex-shrink-0" />
-              <a
-                href={`mailto:${email}`}
-                className="truncate text-slate-700 hover:text-[#042856] transition-colors"
-                style={{ fontWeight: 400, fontSize: '12px' }}
-              >
-                {email}
-              </a>
-            </div>
-            <button
-              onClick={() => handleCopy(email, 'email')}
-              className="flex-shrink-0 text-slate-400 hover:text-slate-700 transition-colors p-1"
-              title="Copy Email"
-            >
-              {copiedField === 'email' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-            </button>
-          </div>
-
-          <div style={{ height: 1, background: '#f1f5f9' }} />
-
-          {/* Website Row — Pure Green Icon, NO Circle BG */}
-          <div className="flex items-center justify-between px-3 py-2.5">
-            <div className="flex items-center gap-3 min-w-0">
-              <Globe className="w-4 h-4 text-[#6cae27] flex-shrink-0" />
-              <a
-                href={website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="truncate text-slate-700 hover:text-[#042856] transition-colors"
-                style={{ fontWeight: 400, fontSize: '12px' }}
-              >
-                {displayWebsite}
-              </a>
-            </div>
-            <a
-              href={website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-shrink-0 text-slate-400 hover:text-slate-700 p-1"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-
-          <div style={{ height: 1, background: '#f1f5f9' }} />
-
-          {/* Location Row — Pure Green Icon, NO Circle BG */}
-          <div className="flex items-center justify-between px-3 py-2.5">
-            <a
-              href={mapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 min-w-0 group"
-            >
-              <MapPin className="w-4 h-4 text-[#6cae27] flex-shrink-0" />
+              <div className="w-6 h-6 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-5.5 h-5.5 rounded-full bg-[#25D366] flex items-center justify-center shadow-xs">
+                  <svg className="w-3 h-3 fill-white" viewBox="0 0 24 24">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                  </svg>
+                </div>
+              </div>
               <div className="min-w-0">
-                <p
-                  className="text-slate-700 group-hover:text-[#042856] transition-colors truncate"
-                  style={{ fontWeight: 400, fontSize: '12px' }}
-                >
-                  Cherpulassery, Kerala, India
+                <span className="text-[12px] sm:text-[12.5px] font-medium text-[#222a25] tracking-wide truncate block">
+                  {formattedPhone}
+                </span>
+              </div>
+            </div>
+            <div className="p-1 text-[#25D366] group-hover:scale-110 transition-transform flex-shrink-0">
+              <ExternalLink className="w-3.5 h-3.5" />
+            </div>
+          </a>
+
+          {/* 3. Email Card */}
+          <div
+            onClick={() => window.location.href = `mailto:${email}`}
+            className="flex items-center justify-between px-3 py-1.5 sm:py-2 bg-white border border-[#e8dec8] shadow-[0_1px_4px_rgba(0,0,0,0.03)] hover:border-[#c89838] transition-all cursor-pointer group"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
+                <svg className="w-5 h-5" viewBox="0 0 48 48">
+                  <path fill="#4CAF50" d="M45,16.2l-5,2.75l-5,4.75L35,40h7c1.66,0,3-1.34,3-3V16.2z"/>
+                  <path fill="#1E88E5" d="M3,16.2l5,2.75l5,4.75L13,40H6c-1.66,0-3-1.34-3-3V16.2z"/>
+                  <path fill="#E53935" d="M35,11.2l-11,8.25L13,11.2V24l11,8.25L35,24V11.2z"/>
+                  <path fill="#C62828" d="M3,12.2V16.2l10,7.5V11.2l-6.4-4.8C5.07,5.2,3,6.29,3,8.19V12.2z"/>
+                  <path fill="#FBC02D" d="M45,12.2V16.2l-10,7.5V11.2l6.4-4.8c1.53-1.2,3.6-0.11,3.6,1.79V12.2z"/>
+                </svg>
+              </div>
+              <span className="text-[11.5px] sm:text-[12px] font-medium text-[#222a25] tracking-wide truncate">
+                {email}
+              </span>
+            </div>
+            <button
+              onClick={(e) => handleCopy(email, 'email', e)}
+              className="p-1 text-[#8c6023] hover:text-[#5a3c14] hover:bg-[#f8f3ea] rounded transition-colors flex-shrink-0"
+              title="Copy Email Address"
+            >
+              {copiedField === 'email' ? (
+                <Check className="w-3.5 h-3.5 text-emerald-600" />
+              ) : (
+                <Copy className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+
+          {/* 4. Location 1 — Malabar Heritage Resorts and Spa */}
+          <a
+            href={heritageMapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between px-3 py-1.5 sm:py-2 bg-white border border-[#e8dec8] shadow-[0_1px_4px_rgba(0,0,0,0.03)] hover:border-[#c89838] transition-all cursor-pointer group"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
+                <svg className="w-5 h-5" viewBox="0 0 48 48">
+                  <path fill="#4CAF50" d="M24,4C15.717,4,9,10.717,9,19c0,10.428,13.25,23.639,13.816,24.197C23.203,43.585,23.593,44,24,44s0.797-0.415,1.184-0.803C25.75,42.639,39,29.428,39,19C39,10.717,32.283,4,24,4z"/>
+                  <path fill="#EA4335" d="M24,4C15.717,4,9,10.717,9,19c0,5.779,3.284,12.607,7.744,19.336L24,24V4z"/>
+                  <path fill="#FBBC04" d="M24,4c8.283,0,15,6.717,15,15c0,5.779-3.284,12.607-7.744,19.336L24,24V4z"/>
+                  <path fill="#1A73E8" d="M24,44c-0.407,0-0.797-0.415-1.184-0.803C22.25,42.639,9,29.428,9,19c0-2.385,0.564-4.639,1.564-6.639L24,24v20z"/>
+                  <circle cx="24" cy="19" r="6.5" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11.5px] sm:text-[12px] font-medium text-[#222a25] truncate leading-tight group-hover:text-[#8c6023] transition-colors">
+                  Malabar Heritage Resorts and Spa
                 </p>
-                <p
-                  className="text-slate-500 truncate"
-                  style={{ fontWeight: 400, fontSize: '9.5px' }}
-                >
-                  Pattambi - Cherpulassery Rd, 679503
+                <p className="text-[9.5px] text-slate-500 font-light truncate mt-0.5">
+                  Manjeri, Kerala, India
                 </p>
               </div>
-            </a>
-            <a
-              href={mapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-shrink-0 text-slate-400 hover:text-slate-700 p-1"
-            >
+            </div>
+            <div className="p-1 text-[#8c6023] group-hover:text-[#5a3c14] flex-shrink-0">
               <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-
-        {/* ===================== SOCIAL MEDIA ICONS BAR (NO BG CIRCLES / NO BORDERS) ===================== */}
-        <div
-          className="relative z-10 mx-4 mt-2.5 border border-slate-200 bg-white flex items-center justify-around py-3 px-3"
-          style={{ borderRadius: 0, boxShadow: '0 2px 10px 0 rgba(14,56,122,0.04)' }}
-        >
-          {/* Instagram — Custom Icon Asset */}
-          <a
-            href={instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center hover:scale-110 active:scale-95 transition-transform"
-            title="Instagram"
-          >
-            <div className="relative w-8 h-8">
-              <Image
-                src="/images/insta.png"
-                alt="Instagram"
-                fill
-                className="object-contain"
-              />
             </div>
           </a>
 
-          <div style={{ width: 1, height: 16, background: '#e2e8f0' }} />
-
-          {/* Facebook — Pure SVG Logo */}
+          {/* 5. Location 2 — Malabar Kovilakam */}
           <a
-            href={facebook}
+            href={kovilakamMapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center text-[#1877F2] hover:scale-110 active:scale-95 transition-transform"
-            title="Facebook"
+            className="flex items-center justify-between px-3 py-1.5 sm:py-2 bg-white border border-[#e8dec8] shadow-[0_1px_4px_rgba(0,0,0,0.03)] hover:border-[#c89838] transition-all cursor-pointer group"
           >
-            <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-            </svg>
-          </a>
-
-          <div style={{ width: 1, height: 16, background: '#e2e8f0' }} />
-
-          {/* LinkedIn — Pure SVG Logo */}
-          <a
-            href="https://www.linkedin.com/company/vikasmoneylimited"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center text-[#0A66C2] hover:scale-110 active:scale-95 transition-transform"
-            title="LinkedIn"
-          >
-            <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-          </a>
-
-          <div style={{ width: 1, height: 16, background: '#e2e8f0' }} />
-
-          {/* Website — Pure Icon Logo */}
-          <a
-            href={website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center text-[#042856] hover:scale-110 active:scale-95 transition-transform"
-            title="Website"
-          >
-            <Globe className="w-5 h-5" />
-          </a>
-
-          <div style={{ width: 1, height: 16, background: '#e2e8f0' }} />
-
-          {/* Call Button — replacing Share */}
-          <a
-            href={`tel:${phone}`}
-            className="flex items-center justify-center text-[#6cae27] hover:scale-110 active:scale-95 transition-transform"
-            title="Call Now"
-          >
-            <Phone className="w-5 h-5" />
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
+                <svg className="w-5 h-5" viewBox="0 0 48 48">
+                  <path fill="#4CAF50" d="M24,4C15.717,4,9,10.717,9,19c0,10.428,13.25,23.639,13.816,24.197C23.203,43.585,23.593,44,24,44s0.797-0.415,1.184-0.803C25.75,42.639,39,29.428,39,19C39,10.717,32.283,4,24,4z"/>
+                  <path fill="#EA4335" d="M24,4C15.717,4,9,10.717,9,19c0,5.779,3.284,12.607,7.744,19.336L24,24V4z"/>
+                  <path fill="#FBBC04" d="M24,4c8.283,0,15,6.717,15,15c0,5.779-3.284,12.607-7.744,19.336L24,24V4z"/>
+                  <path fill="#1A73E8" d="M24,44c-0.407,0-0.797-0.415-1.184-0.803C22.25,42.639,9,29.428,9,19c0-2.385,0.564-4.639,1.564-6.639L24,24v20z"/>
+                  <circle cx="24" cy="19" r="6.5" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11.5px] sm:text-[12px] font-medium text-[#222a25] truncate leading-tight group-hover:text-[#8c6023] transition-colors">
+                  Malabar Kovilakam
+                </p>
+                <p className="text-[9.5px] text-slate-500 font-light truncate mt-0.5">
+                  Kottakkal Puthoor, Kerala, India
+                </p>
+              </div>
+            </div>
+            <div className="p-1 text-[#8c6023] group-hover:text-[#5a3c14] flex-shrink-0">
+              <ExternalLink className="w-3.5 h-3.5" />
+            </div>
           </a>
         </div>
 
-        {/* ===================== BOTTOM FOOTER ===================== */}
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-end pb-5 gap-2 bg-white">
-          {/* Tagline */}
-          <div className="flex items-center gap-2">
-            <div style={{ width: 20, height: 1, background: 'linear-gradient(to right, transparent, #6cae27)' }} />
-            <p style={{ fontWeight: 300, fontSize: '8px', letterSpacing: '0.22em', color: '#94a3b8' }}>
-              TAP • CONNECT • GROW
+        {/* ===================== BOTTOM LUXURY WAVE FOOTER ===================== */}
+        <div className="relative z-10 mt-auto flex-shrink-0 flex flex-col justify-end">
+          {/* Wave Graphic */}
+          <div className="relative w-full overflow-hidden leading-none">
+            <svg
+              viewBox="0 0 400 55"
+              preserveAspectRatio="none"
+              className="w-full h-8 sm:h-10 block"
+            >
+              <defs>
+                <linearGradient id="goldWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#c89838" />
+                  <stop offset="50%" stopColor="#f7d070" />
+                  <stop offset="100%" stopColor="#a3761c" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0,24 Q110,4 230,30 T400,10 L400,55 L0,55 Z"
+                fill="#0b281d"
+              />
+              <path
+                d="M0,24 Q110,4 230,30 T400,10"
+                fill="none"
+                stroke="url(#goldWaveGrad)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            {/* Dark Green Banner Content */}
+            <div className="bg-[#0b281d] px-5 pt-0 pb-1.5 sm:pb-2 text-center text-white relative">
+              {/* Tagline */}
+              <div className="flex items-center justify-center gap-2 mb-0.5">
+                <div className="w-8 h-[0.75px] bg-[#d5a847]/70" />
+                <p
+                  className="text-[10px] sm:text-[11px] italic text-[#f3eedf] font-normal tracking-wider"
+                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                >
+                  Hospitality Beyond Stays
+                </p>
+                <div className="w-8 h-[0.75px] bg-[#d5a847]/70" />
+              </div>
+
+              {/* Company */}
+              <p className="text-[7px] sm:text-[7.5px] font-semibold tracking-[0.22em] text-[#d5a847] uppercase">
+                KMA RESORTS PRIVATE LIMITED
+              </p>
+            </div>
+          </div>
+
+          {/* Very Bottom Footer Tagline */}
+          <div className="bg-[#faf8f5] py-1 sm:py-1.5 flex items-center justify-center gap-2 text-[#73634a]">
+            <div className="w-6 h-[1px] bg-[#d5a847]/60" />
+            <p className="text-[7px] sm:text-[7.5px] font-bold tracking-[0.28em] uppercase text-[#73634a]">
+              TAP • CONNECT • EXPLORE
             </p>
-            <div style={{ width: 20, height: 1, background: 'linear-gradient(to left, transparent, #6cae27)' }} />
+            <div className="w-6 h-[1px] bg-[#d5a847]/60" />
           </div>
         </div>
-
       </div>
+
+      {/* ===================== FULL IMAGE LIGHTBOX MODAL ===================== */}
+      {isPhotoModalOpen && (
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md transition-opacity animate-in fade-in duration-200"
+          onClick={() => setIsPhotoModalOpen(false)}
+        >
+          <div 
+            className="relative max-w-sm sm:max-w-md w-full flex flex-col items-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close Button */}
+            <button
+              onClick={() => setIsPhotoModalOpen(false)}
+              className="absolute -top-11 right-0 text-white/80 hover:text-white p-1.5 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+              aria-label="Close"
+            >
+              <X className="w-6 h-6" />
+            </button>
+
+            {/* Full Image Frame */}
+            <div className="relative w-full h-[65vh] max-h-[520px] rounded-2xl overflow-hidden border-2 border-[#d5a847]/50 shadow-2xl bg-black">
+              <Image
+                src="/images/photo.webp"
+                alt="KM Anil Kumar"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
+
+            <p className="mt-3 text-sm font-semibold text-[#f7d070] tracking-wide text-center">
+              KM Anil Kumar
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* ===================== CLEAN NORMAL TEXT BIOGRAPHY MODAL ===================== */}
+      {isBioModalOpen && (
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
+          onClick={() => setIsBioModalOpen(false)}
+        >
+          <div 
+            className="relative w-full max-w-md bg-[#faf8f5] border border-[#d5a847]/60 p-6 shadow-2xl text-[#1a231e] flex flex-col max-h-[88vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              borderRadius: 0,
+              boxShadow: '0 25px 60px rgba(0,0,0,0.5)'
+            }}
+          >
+            {/* Close Button */}
+            <button
+              onClick={() => setIsBioModalOpen(false)}
+              className="absolute top-4 right-4 text-[#8c6023] hover:text-[#1a231e] p-1.5 hover:bg-[#ebdcc7]/50 transition-colors"
+              aria-label="Close"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Header */}
+            <h3 
+              className="text-xl font-bold text-[#0e3124] pr-8"
+              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+            >
+              KM Anil Kumar
+            </h3>
+
+            {/* Subtitle */}
+            <p className="text-[11.5px] font-semibold text-[#8c6023] mt-1 mb-4 leading-relaxed">
+              Businessman | Hospitality Leader | Former Government Official | Social & Sports Administrator
+            </p>
+
+            {/* Clean Normal Text Paragraphs */}
+            <div className="text-[12.5px] leading-relaxed text-[#3c4a42] space-y-3.5">
+              <p>
+                Mr. KM Anil Kumar is a distinguished businessman and hospitality professional associated with <strong>KMA Resorts Private Limited</strong>, operating <strong>Malabar Heritage Resorts and Spa</strong>, Manjeri, and <strong>Malabar Kovilakam</strong>, Kottakkal Puthoor. His business interests reflect his commitment to hospitality, tourism, quality service, and professional management.
+              </p>
+              <p>
+                A former Deputy Collector, Government of Kerala, Mr. Kumar has also held several prominent leadership positions, including District Governor of Lions Clubs International, State President of the Kerala Roller Skating Association, and President of the Federation of Kerala Hotel Association – Malappuram.
+              </p>
+              <p>
+                His journey combines business, hospitality, community service, sports administration, and leadership, with a strong commitment to professional excellence and social development.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* QR Code Modal */}
       <QRCodeModal
